@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WireGuard Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .status-active { color: green; font-weight: bold; }
+        .status-provisioned { color: orange; font-weight: bold; }
+        .no-data { font-style: italic; color: #777; }
+    </style>
+    <meta http-equiv="refresh" content="10">
+</head>
+<body>
+    <h1>Aktiva Anslutningar</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Användare</th>
+                <th>IP-adress</th>
+                <th>Går ut</th>
+                <th>Status</th>
+                <th>Senaste Handskakning</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for username, data in connections.items() %}
+            <tr>
+                <td>{{ username }}</td>
+                <td>{{ data.ip }}</td>
+                <td>{{ data.expiry }}</td>
+                
+                {% if data.status == 'Aktiv' %}
+                    <td class="status-active">{{ data.status }}</td>
+                {% else %}
+                    <td class="status-provisioned">{{ data.status }}</td>
+                {% endif %}
+                
+                <td>{{ data.latest_handshake }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="no-data">Inga aktiva anslutningar just nu.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="/">Tillbaka till inloggning</a></p>
+</body>
+</html>
