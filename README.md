@@ -1,5 +1,3 @@
-Markdown
-
 # Mini-Projekt: WireGuard Policy Engine
 
 Detta projekt är en dynamisk, policy-styrd åtkomstportal för WireGuard. Det fungerar som en "Zero Trust Policy Engine" i miniatyr.
